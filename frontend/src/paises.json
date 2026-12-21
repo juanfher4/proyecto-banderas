@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ESP",
+    "nombre": "España",
+    "coordenadas": [-3.7038, 40.4168],
+    "color": "#f87171",
+    "banderas": [
+      {
+        "inicio": 1981,
+        "fin": 2026,
+        "icono": "/banderas/esp_actual.svg",
+        "descripcion": "Bandera Constitucional actual",
+        "explicacion": "La Constitución de 1978 fijó en su artículo 4 la bandera roja y amarilla con la franja central doble. La Ley 33/1981 aprobó el escudo actual, que sustituyó al águila de San Juan e incorpora los cuarteles de Castilla, León, Aragón, Navarra y Granada, las columnas de Hércules y el escusón de la casa de Borbón-Anjou."
+      },
+      {
+        "inicio": 1977,
+        "fin": 1980,
+        "icono": "/banderas/esp_transicion.svg",
+        "descripcion": "Transición (Águila pasmada, alas más abiertas)",
+        "explicacion": "Tras la muerte de Franco, un decreto de enero de 1977 retocó el escudo: el águila de San Juan abrió más las alas y el lema «Una, Grande, Libre» pasó a una cinta sobre su cabeza. Fue una bandera de transición, usada mientras se redactaba la Constitución y hasta que la ley de 1981 aprobó un escudo nuevo."
+      },
+      {
+        "inicio": 1939,
+        "fin": 1976,
+        "icono": "/banderas/esp_franquista.svg",
+        "descripcion": "Franquismo (Águila de San Juan)",
+        "explicacion": "Tras la Guerra Civil, el régimen de Franco recuperó la rojigualda y le añadió un escudo con el águila de San Juan, el yugo y las flechas, símbolos tomados de los Reyes Católicos. Con ello buscaba enlazar el nuevo Estado con la idea de unidad y esplendor imperial de aquella época."
+      },
+      {
+        "inicio": 1931,
+        "fin": 1938,
+        "icono": "/banderas/esp_republica.svg",
+        "descripcion": "Segunda República (Rojo, amarillo y morado)",
+        "explicacion": "Al proclamarse la Segunda República en abril de 1931, la franja roja inferior se sustituyó por una morada, color que entonces se asociaba a Castilla y a los comuneros. Así se marcaba la ruptura con la monarquía de Alfonso XIII. El escudo perdió la corona real y recibió una corona mural."
+      },
+      {
+        "inicio": 1875,
+        "fin": 1930,
+        "icono": "/banderas/esp_rojigualda_historica.svg",
+        "descripcion": "Rojigualda (Restauración borbónica)",
+        "explicacion": "Con la Restauración, Alfonso XII volvió al trono a finales de 1874 y la rojigualda recuperó la corona real en el escudo. Fue la bandera de los reinados de Alfonso XII y Alfonso XIII hasta la caída de la monarquía en 1931."
+      },
+      {
+        "inicio": 1873,
+        "fin": 1874,
+        "icono": "/banderas/esp_primera_republica.svg",
+        "descripcion": "Primera República",
+        "explicacion": "Tras la abdicación de Amadeo I en febrero de 1873 se proclamó la Primera República. Se mantuvieron los colores rojo y amarillo, pero la corona real del escudo se cambió por una corona mural, símbolo de la soberanía nacional. Duró menos de dos años: el pronunciamiento de Martínez Campos de diciembre de 1874 restauró a los Borbones."
+      },
+      {
+        "inicio": 1785,
+        "fin": 1872,
+        "icono": "/banderas/esp_rojigualda_historica.svg",
+        "descripcion": "Rojigualda original (Carlos III y monarquías posteriores)",
+        "explicacion": "En 1785 Carlos III eligió la rojigualda para la Armada, porque las banderas blancas de los Borbones de varios reinos europeos se confundían en el mar y el rojo y el amarillo se distinguían desde lejos. Con el tiempo se extendió a otros usos, y en 1843 Isabel II la convirtió en bandera de todo el Ejército, con lo que pasó a ser la bandera nacional."
+      },
+      {
+        "inicio": 1506,
+        "fin": 1784,
+        "icono": "/banderas/esp_borgona.svg",
+        "descripcion": "Cruz de Borgoña (Imperio Español / Austrias)",
+        "explicacion": "La cruz de San Andrés en aspa roja llegó a Castilla con Felipe I el Hermoso, heredero de los duques de Borgoña. Con los Austrias se convirtió en el emblema de los ejércitos de la Monarquía Hispánica, como los tercios, por Europa y América. Los Borbones la siguieron usando tras 1700, hasta que la rojigualda la sustituyó en el mar."
+      }
+    ]
+  },
+  {
+    "id": "PRT",
+    "nombre": "Portugal",
+    "coordenadas": [-8.2245, 39.3999],
+    "color": "#34d399",
+    "banderas": [
+      {
+        "inicio": 1910,
+        "fin": 2026,
+        "icono": "/banderas/por_republica.svg",
+        "descripcion": "República Portuguesa (Verde y roja actual)",
+        "explicacion": "La revolución del 5 de octubre de 1910 acabó con la monarquía, y en 1911 la República adoptó la bandera verde y roja, colores asociados al movimiento republicano. Sobre la división entre ambos colores se colocaron la esfera armilar, que recuerda la era de los descubrimientos, y el escudo tradicional de Portugal."
+      },
+      {
+        "inicio": 1830,
+        "fin": 1909,
+        "icono": "/banderas/por_monarquia_liberal.svg",
+        "descripcion": "Monarquía Constitucional (Bicolor azul y blanca)",
+        "explicacion": "Durante la guerra civil entre liberales y absolutistas, la regencia liberal instalada en la isla Terceira (Azores) adoptó en 1830 la bandera azul y blanca con el escudo real. Tras la victoria liberal se convirtió en la bandera de la monarquía constitucional, y se usó hasta la proclamación de la República en 1910."
+      },
+      {
+        "inicio": 1816,
+        "fin": 1829,
+        "icono": "/banderas/por_reino_unido.svg",
+        "descripcion": "Reino Unido de Portugal, Brasil y Algarve (Escudo sobre esfera armilar)",
+        "explicacion": "La corte portuguesa huyó a Río de Janeiro en 1807 ante la invasión napoleónica, y en 1815 Brasil fue elevado a reino, unido a Portugal y el Algarve. La bandera incorporó la esfera armilar dorada, que representaba a Brasil, detrás del escudo real. El diseño se mantuvo unos años aun después de la independencia brasileña de 1822."
+      },
+      {
+        "inicio": 1500,
+        "fin": 1815,
+        "icono": "/banderas/por_monarquia_tradicional.svg",
+        "descripcion": "Monarquía Tradicional (Escudo real sobre fondo blanco)",
+        "explicacion": "Bajo la monarquía tradicional, la bandera del reino era blanca con el escudo real coronado: los cinco escudetes azules (quinas) y la bordura roja con castillos dorados. El blanco era entonces el color habitual de la Corona en el mar."
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+# Playwright MCP (capturas y logs de pruebas)
+.playwright-mcp/
+
+# Dependencias y builds
+node_modules/
+dist/
+
+# Variables de entorno (token de Mapbox)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Datos originales sin procesar (fase 4)
+datos-fuente/
