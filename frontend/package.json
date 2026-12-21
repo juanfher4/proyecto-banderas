@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fronteras:descargar": "node scripts/fronteras/descargar.mjs",
+    "fronteras:generar": "node scripts/fronteras/generar.mjs",
+    "fronteras:validar": "node scripts/fronteras/validar.mjs"
   },
   "dependencies": {
     "mapbox-gl": "3.1.2",
@@ -17,6 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@turf/turf": "^7.5.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
@@ -24,6 +28,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+    "mapshaper": "^0.8.24",
+    "osmtogeojson": "^3.0.0-beta.5",
     "vite": "^8.1.1"
   }
 }
