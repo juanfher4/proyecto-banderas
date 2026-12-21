@@ -83,6 +83,30 @@ export default function App() {
 
   const cerrarPanel = () => setPaisSeleccionadoId(null);
 
+  // ESTADO 5: cursor del mapa ('pointer' solo sobre países del catálogo)
+  const [cursor, setCursor] = useState('');
+
+  // Devuelve el id del país del polígono bajo el ratón, solo si está en paises.json
+  // (el agua o territorios fuera del catálogo, como GBR, devuelven null).
+  const paisDelEvento = (evento) => {
+    const paisId = evento.features?.[0]?.properties?.pais;
+    return paises.some((pais) => pais.id === paisId) ? paisId : null;
+  };
+
+  // Clic en el mapa: si es un país del catálogo se abre (o cambia) el panel,
+  // aunque ese año no tenga bandera; en cualquier otro sitio se cierra.
+  const manejarClicEnMapa = (evento) => {
+    const paisId = paisDelEvento(evento);
+    if (paisId) setPaisSeleccionadoId(paisId);
+    else cerrarPanel();
+  };
+
+  // onMouseMove (y no solo onMouseEnter): al pasar directamente de un país a otro,
+  // o a GBR o al agua, el cursor se recalcula en cada movimiento.
+  const manejarMovimientoRaton = (evento) => {
+    setCursor(paisDelEvento(evento) ? 'pointer' : '');
+  };
+
   // Cerrar el panel con la tecla Escape
   useEffect(() => {
     if (!paisSeleccionadoId) return;
@@ -142,13 +166,19 @@ export default function App() {
         onMove={(evento) => setCamara(evento.viewState)}
         mapStyle="mapbox://styles/mapbox/dark-v11"
         mapboxAccessToken={MAPBOX_TOKEN}
-        // Clic en una zona vacía del mapa: cerramos el panel
-        onClick={cerrarPanel}
+        // Solo la capa de relleno de las fronteras responde a clics y al ratón
+        interactiveLayerIds={['fronteras-relleno']}
+        onClick={manejarClicEnMapa}
+        onMouseMove={manejarMovimientoRaton}
+        onMouseLeave={() => setCursor('')}
+        cursor={cursor}
         onLoad={manejarCargaDelMapa}
       >
 
         {/* --- SECCIÓN B2: FRONTERAS (debajo de las etiquetas del mapa base) --- */}
-        {capaEtiquetas && <CapaFronteras año={año} beforeId={capaEtiquetas} />}
+        {capaEtiquetas && (
+          <CapaFronteras año={año} paisSeleccionadoId={paisSeleccionadoId} beforeId={capaEtiquetas} />
+        )}
 
         {/* --- SECCIÓN C: LAS BANDERAS (Marcadores) --- */}
         {paises.map((pais) => {

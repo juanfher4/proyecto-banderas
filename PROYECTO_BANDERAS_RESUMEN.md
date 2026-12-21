@@ -74,6 +74,7 @@ Los polígonos de fronteras van en archivos GeoJSON dentro de `public/fronteras/
 - `src/CapaFronteras.jsx` dibuja una capa de relleno (`fronteras-relleno`, opacidad 0,2, color por país) y otra de contorno (`fronteras-contorno`). Se insertan debajo de la primera capa de etiquetas del estilo `dark-v11` (`beforeId`), para que los nombres del mapa se sigan leyendo.
 - Prueba actual: `iberia.geojson` (unos 14 KB), recortado de Natural Earth 1:50m (dominio público), con España y Portugal de 1700 a 2026. A esa escala Natural Earth no incluye Ceuta ni Melilla (se retomarán en la fase 4).
 - Las dos capas llevan el filtro `['all', ['<=', ['get','inicio'], año], ['>=', ['get','fin'], año]]`, así que al mover el deslizador solo cambia el filtro (no se vuelve a descargar nada).
+- Interacción (fase 3): el `<Map>` usa `interactiveLayerIds={['fronteras-relleno']}`. Un clic en un polígono de un país de `paises.json` abre (o cambia) el panel, aunque ese año no tenga bandera; un clic en el agua o en un territorio fuera del catálogo (como GBR) lo cierra. El cursor se recalcula con `onMouseMove` y solo es de mano sobre países del catálogo. Una tercera capa, `fronteras-resaltado` (`#fbbf24`, 2,5 px), dibuja el borde del país abierto filtrando por país y año a la vez. El clic en las banderas sigue parando la propagación, así que no llega al mapa.
 - Casos de prueba de la fase 2 (cuadrados aproximados, con una propiedad `nota` para identificarlos; la geometría real llegará en la fase 4):
   - **Olivenza:** PRT 1700–1800, ESP 1801–2026 (Tratado de Badajoz, 1801).
   - **Gibraltar:** ESP 1700–1712, GBR 1713–2026 (Tratado de Utrecht, 1713). GBR no está en `paises.json`, así que sale en el gris de reserva.
@@ -115,7 +116,7 @@ _\*Nota: Algunos registros iniciales empiezan antes de 1700, pero el deslizador 
   - [x] Fase 0: utilidad compartida `estaVigente` (`src/utilidades/periodo.js`).
   - [x] Fase 1: polígonos estáticos de España y Portugal (`public/fronteras/iberia.geojson`, `src/CapaFronteras.jsx`).
   - [x] Fase 2: filtro por año en las capas y casos de prueba (Olivenza 1801, Gibraltar 1713).
-  - [ ] Fase 3: clic en polígono abre el panel, borde amarillo del seleccionado y cursor de mano.
+  - [x] Fase 3: clic en polígono abre el panel, borde amarillo del seleccionado y cursor de mano.
   - [ ] Fase 4: datos reales con script de preparación (verificar antes la licencia de historical-basemaps).
 - [x] Implementar el panel lateral derecho con la explicación histórica al hacer clic en cada bandera (`src/PanelInfo.jsx`; campo `explicacion` añadido en `paises.json`; se cierra con `×`, `Escape` o clic en el mapa; se actualiza solo al mover el año).
 - [ ] Continuar añadiendo países y sus imágenes `.svg` en `public/banderas/`.
