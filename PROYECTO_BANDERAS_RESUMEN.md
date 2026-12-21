@@ -72,7 +72,12 @@ Los polígonos de fronteras van en archivos GeoJSON dentro de `public/fronteras/
 - `inicio` y `fin` son inclusivos, igual que en las banderas. La comparación está en `src/utilidades/periodo.js` (`estaVigente`), compartida por banderas y fronteras.
 - Los periodos de las fronteras son independientes de los de las banderas (cambian en fechas distintas).
 - `src/CapaFronteras.jsx` dibuja una capa de relleno (`fronteras-relleno`, opacidad 0,2, color por país) y otra de contorno (`fronteras-contorno`). Se insertan debajo de la primera capa de etiquetas del estilo `dark-v11` (`beforeId`), para que los nombres del mapa se sigan leyendo.
-- Prueba actual: `iberia.geojson` (unos 13 KB), recortado de Natural Earth 1:50m (dominio público), con España y Portugal de 1700 a 2026. A esa escala Natural Earth no incluye Ceuta ni Melilla.
+- Prueba actual: `iberia.geojson` (unos 14 KB), recortado de Natural Earth 1:50m (dominio público), con España y Portugal de 1700 a 2026. A esa escala Natural Earth no incluye Ceuta ni Melilla (se retomarán en la fase 4).
+- Las dos capas llevan el filtro `['all', ['<=', ['get','inicio'], año], ['>=', ['get','fin'], año]]`, así que al mover el deslizador solo cambia el filtro (no se vuelve a descargar nada).
+- Casos de prueba de la fase 2 (cuadrados aproximados, con una propiedad `nota` para identificarlos; la geometría real llegará en la fase 4):
+  - **Olivenza:** PRT 1700–1800, ESP 1801–2026 (Tratado de Badajoz, 1801).
+  - **Gibraltar:** ESP 1700–1712, GBR 1713–2026 (Tratado de Utrecht, 1713). GBR no está en `paises.json`, así que sale en el gris de reserva.
+  - Para que nunca haya dos rellenos superpuestos, cada cuadrado es un hueco del polígono base de España, y sus propios polígonos tienen periodos que no se pisan.
 
 ## 4. Cronología Histórica de Banderas
 
@@ -109,7 +114,7 @@ _\*Nota: Algunos registros iniciales empiezan antes de 1700, pero el deslizador 
 - [ ] Añadir las capas GeoJSON de fronteras históricas en Mapbox y vincularlas al estado `año`.
   - [x] Fase 0: utilidad compartida `estaVigente` (`src/utilidades/periodo.js`).
   - [x] Fase 1: polígonos estáticos de España y Portugal (`public/fronteras/iberia.geojson`, `src/CapaFronteras.jsx`).
-  - [ ] Fase 2: filtro por año en las capas y casos de prueba (Olivenza 1801, Gibraltar 1713).
+  - [x] Fase 2: filtro por año en las capas y casos de prueba (Olivenza 1801, Gibraltar 1713).
   - [ ] Fase 3: clic en polígono abre el panel, borde amarillo del seleccionado y cursor de mano.
   - [ ] Fase 4: datos reales con script de preparación (verificar antes la licencia de historical-basemaps).
 - [x] Implementar el panel lateral derecho con la explicación histórica al hacer clic en cada bandera (`src/PanelInfo.jsx`; campo `explicacion` añadido en `paises.json`; se cierra con `×`, `Escape` o clic en el mapa; se actualiza solo al mover el año).

@@ -30,13 +30,23 @@ const estiloContorno = {
   'line-width': 1
 };
 
+// Filtro de Mapbox: solo los polígonos vigentes en ese año (inicio y fin incluidos),
+// con el mismo criterio que estaVigente() en utilidades/periodo.js.
+function filtroVigente(año) {
+  return ['all', ['<=', ['get', 'inicio'], año], ['>=', ['get', 'fin'], año]];
+}
+
+// año: año del deslizador.
 // beforeId: id de la primera capa de etiquetas del estilo base, para que
 // los nombres de ciudades y países queden por encima de los rellenos.
-export default function CapaFronteras({ beforeId }) {
+export default function CapaFronteras({ año, beforeId }) {
+  // Number(): el GeoJSON guarda inicio/fin como números y Mapbox no compara número con texto
+  const filtro = filtroVigente(Number(año));
+
   return (
     <Source id="fronteras" type="geojson" data="/fronteras/iberia.geojson">
-      <Layer id="fronteras-relleno" type="fill" paint={estiloRelleno} beforeId={beforeId} />
-      <Layer id="fronteras-contorno" type="line" paint={estiloContorno} beforeId={beforeId} />
+      <Layer id="fronteras-relleno" type="fill" paint={estiloRelleno} filter={filtro} beforeId={beforeId} />
+      <Layer id="fronteras-contorno" type="line" paint={estiloContorno} filter={filtro} beforeId={beforeId} />
     </Source>
   );
 }

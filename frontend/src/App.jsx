@@ -148,7 +148,7 @@ export default function App() {
       >
 
         {/* --- SECCIÓN B2: FRONTERAS (debajo de las etiquetas del mapa base) --- */}
-        {capaEtiquetas && <CapaFronteras beforeId={capaEtiquetas} />}
+        {capaEtiquetas && <CapaFronteras año={año} beforeId={capaEtiquetas} />}
 
         {/* --- SECCIÓN C: LAS BANDERAS (Marcadores) --- */}
         {paises.map((pais) => {
